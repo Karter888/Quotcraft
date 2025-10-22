@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>rea
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quotation</title>
+  <style>
+    body { font-family: 'Helvetica','Arial',sans-serif; font-size:12px; margin:0; padding:0; color:#222; }
+    .container { width:100%; max-width:210mm; padding:18mm; box-sizing:border-box; margin:0 auto; }
+    .header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px; }
+    .logo { max-width:150px; max-height:70px; height:auto; display:block; }
+    .company { font-size:18px; font-weight:700; color:#1e3a47; }
+    .company-info { font-size:12px; color:#666; margin-top:6px; }
+    .meta { text-align:right; font-size:12px; color:#333; }
+    .section { margin-top:16px; clear:both; }
+    .bill-to { font-weight:600; margin-bottom:6px; }
+    .table-items { width:100%; border-collapse:collapse; margin-top:12px; page-break-inside:auto; }
+    .table-items th, .table-items td { border-bottom:1px solid #e6e6e6; padding:8px; text-align:left; page-break-inside:avoid; }
+    .table-items th { background:#f7f7f7; font-weight:700; }
+    .right { text-align:right; }
+    .summary { width:40%; float:right; margin-top:10px; }
+    .summary td { padding:6px 8px; }
+    .summary .total { font-weight:800; font-size:14px; }
+    .notes { margin-top:28px; font-size:12px; color:#444; clear:both; }
+    .signatures { margin-top:40px; clear:both; }
+    .sig { width:45%; display:inline-block; vertical-align:top; text-align:center; }
+    .sig-line { border-top:1px solid #000; padding-top:6px; margin-top:18px; }
+    /* avoid splitting key blocks */
+    header, .header, .meta, .section, .signatures, .notes, .summary { page-break-inside:avoid; }
+  </style>
+</head>
+<body>
+    <title>Quotation</title>
+  <div class="container">
+    <div class="header">
+      <div style="display:flex; align-items:flex-start; gap:12px;">
+        {{#if logoUrl}}<img src="{{logoUrl}}" class="logo" alt="Logo" />{{/if}}
+        <div>
+          <div class="company">{{businessName}}</div>
+          <div class="company-info">{{address}} {{#if phoneNumber}}| {{phoneNumber}}{{/if}} {{#if email}}| {{email}}{{/if}}</div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div style="font-size:16px; font-weight:700;">Quotation: {{shortId}}</div>
+        <div style="margin-top:6px;">
+          Date: {{dateCreated}}<br/>
+          Valid Until: {{#if dueDate}}{{dueDate}}{{else if expirationDate}}{{expirationDate}}{{else}}N/A{{/if}}
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="bill-to">Bill To</div>
+      <div>{{receiverCompany}}</div>
+      <div style="color:#666; font-size:12px;">{{receiverAddress}}</div>
+      <div style="color:#666; font-size:12px;">{{receiverEmail}} {{#if receiverPhone}}| {{receiverPhone}}{{/if}}</div>
+    </div>
+
+    <div class="section">
+      <table class="table-items">
+        <thead>
+          <tr>
+            <th style="width:60%;">Description</th>
+            <th style="width:10%;">Qty</th>
+            <th style="width:15%;" class="right">Unit Price</th>
+            <th style="width:15%;" class="right">Line Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each items}}
+          <tr>
+            <td>{{description}}</td>
+            <td>{{quantity}}</td>
+            <td class="right">{{formatMoney unitPrice}}</td>
+            <td class="right">{{formatMoney lineTotal}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <table class="summary" cellspacing="0">
+        <tr><td>Subtotal:</td><td class="right">{{formatMoney subtotal}}</td></tr>
+        <tr><td>Tax ({{taxRate}}%):</td><td class="right">{{formatMoney taxAmount}}</td></tr>
+        <tr class="total"><td>Total:</td><td class="right total">{{formatMoney total}}</td></tr>
+      </table>
+    </div>
+
+    <div class="notes">
+      {{#if notes}}Notes: {{notes}}{{/if}}
+    </div>
+
+    <div class="signatures">
+      <div class="sig">
+        <div class="sig-line">
+          Prepared by:
+          {{#if preparedBy}}{{preparedBy}}{{else if prepared_by}}{{prepared_by}}{{else}}&nbsp;{{/if}}
+        </div>
+      </div>
+      <div class="sig" style="float:right;">
+        <div class="sig-line">
+          Received by:
+          {{#if receivedBy}}{{receivedBy}}{{else if received_by}}{{received_by}}{{else}}&nbsp;{{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
